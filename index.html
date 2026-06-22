@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O Ramo Zago — Thiago de Sousa Bohn</title>
+<style>
+  :root{
+    --ink:#2b2620; --ink-soft:#5c5347; --parch:#f4eee1; --parch-2:#efe7d6;
+    --card:#fbf7ee; --line:#d8cdb6; --gold:#b8893b; --it:#4a7c4e;
+    --hi:#3f8f5b; --med:#d49a3b; --lo:#c0563f; --unk:#9b9486;
+    --conf:#356b3d; --conf-bg:#eef5ee; --conf-bd:#bcd6bc;
+    --prob:#8a6516; --prob-bg:#f7efdb; --prob-bd:#e3cf97;
+    --unv:#9c4a2c;  --unv-bg:#fbeee9;  --unv-bd:#e6c0ae;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:linear-gradient(180deg,var(--parch),var(--parch-2));
+    color:var(--ink);font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+    line-height:1.55;padding:0 0 70px}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  header.top{text-align:center;padding:40px 20px 24px;border-bottom:2px solid var(--line);
+    background:radial-gradient(ellipse at top,#fffdf7,transparent)}
+  header.top h1{font-size:2.05rem;margin:0 0 4px;letter-spacing:.5px}
+  header.top .sub{color:var(--ink-soft);font-style:italic;margin:0}
+  header.top .meta{font-size:.82rem;color:var(--ink-soft);margin-top:10px;letter-spacing:.3px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px 0 4px}
+  .chip{background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:6px 14px;font-size:.85rem;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+  .chip b{font-size:1.05rem;color:var(--gold)}
+
+  .legend{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin:22px 0 6px;
+    font-size:.8rem;color:var(--ink-soft)}
+  .legend .grp{display:flex;align-items:center;gap:6px}
+  .badge{font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    padding:2px 8px;border-radius:11px;border:1px solid}
+  .badge.conf{color:var(--conf);background:var(--conf-bg);border-color:var(--conf-bd)}
+  .badge.prob{color:var(--prob);background:var(--prob-bg);border-color:var(--prob-bd)}
+  .badge.unv{color:var(--unv);background:var(--unv-bg);border-color:var(--unv-bd)}
+
+  .gen{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--unk);
+    text-align:center;margin:30px 0 4px}
+  .stem{width:2px;height:26px;background:var(--line);margin:0 auto}
+  .pair{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+
+  .card{flex:1 1 380px;max-width:520px;background:var(--card);border:1px solid var(--line);
+    border-left:5px solid var(--it);border-radius:11px;padding:14px 17px;
+    box-shadow:0 1px 4px rgba(0,0,0,.06);position:relative}
+  .card.proband{border-left-color:var(--gold);background:#fdf6e3;max-width:560px;margin:0 auto}
+  .card.zago{border-left-color:#4a7c4e}
+  .card.ferri{border-left-color:#3f7c6e}
+  .card.bohn{border-left-color:#b8893b}
+  .card.missing{border-left-style:dashed;opacity:.9}
+  .card .rel{font-size:.7rem;color:var(--unk);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+  .card .nm{font-weight:700;font-size:1.12rem;line-height:1.25;display:flex;justify-content:space-between;
+    align-items:center;gap:8px;flex-wrap:wrap}
+  .card .alt{font-size:.78rem;font-style:italic;color:var(--unk);margin-top:1px}
+  .card .dts{font-size:.9rem;color:var(--ink-soft);margin-top:6px}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
+  .dot.hi{background:var(--hi)} .dot.med{background:var(--med)} .dot.lo{background:var(--lo)}
+  .dot.unk{background:transparent;border:1.5px solid var(--unk)}
+  .card .story{font-size:.9rem;margin:9px 0 0}
+  .card .docs{margin-top:10px;font-size:.8rem;color:var(--ink-soft)}
+  .card .docs b{color:var(--ink);font-weight:700}
+  .card .docs ul{margin:4px 0 0;padding-left:18px}
+  .card .docs li{margin:1px 0}
+  .basis{margin-top:9px;font-size:.82rem;background:#fff;border:1px solid var(--line);
+    border-radius:7px;padding:7px 10px}
+  .basis .lbl{font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--unk)}
+
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin-top:30px}
+  .panel h3{margin:0 0 10px;font-size:1.12rem}
+  .panel p{margin:8px 0;font-size:.9rem}
+  .wall{background:#fbf3e0;border:1px solid #e7d7ad}
+  footer{text-align:center;color:var(--unk);font-size:.78rem;margin-top:34px;font-style:italic}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <h1>O Ramo Zago</h1>
+  <p class="sub">A linha da avó paterna de Thiago de Sousa Bohn — de Pato Branco de volta à Lombardia e ao Vêneto</p>
+  <div class="chips">
+    <span class="chip"><b>13</b> pessoas</span>
+    <span class="chip"><b>6</b> gerações</span>
+    <span class="chip"><b>9</b> vínculos confirmados por documento</span>
+    <span class="chip">alcança a <b>Itália</b> 🇮🇹</span>
+  </div>
+  <p class="meta">Somente o ramo Zago (ascendência de Nair Zago) · pesquisa em 22 de junho de 2026</p>
+</header>
+
+<div class="wrap">
+
+  <div class="legend">
+    <span class="grp"><span class="badge conf">confirmado</span> documento(s) primário(s) sustentam o vínculo</span>
+    <span class="grp"><span class="badge prob">provável</span> só oral / índice — ainda sem documento</span>
+    <span class="grp"><span class="badge unv">não verificado</span> só indício do FamilySearch</span>
+  </div>
+  <div class="legend">
+    <span class="grp"><span class="dot hi"></span>dado confirmado por documento</span>
+    <span class="grp"><span class="dot med"></span>oral / aproximado</span>
+    <span class="grp"><span class="dot lo"></span>fraco / inferido</span>
+    <span class="grp"><span class="dot unk"></span>desconhecido</span>
+  </div>
+
+  <!-- GERAÇÃO 1 -->
+  <div class="gen">Geração 1 · o probando</div>
+  <div class="pair">
+    <div class="card proband">
+      <div class="rel">você</div>
+      <div class="nm">Thiago de Sousa Bohn</div>
+      <div class="dts"><span class="dot hi"></span>n. 22 nov 2000 · Pato Branco, Paraná</div>
+      <div class="story">A raiz deste diagrama. O sangue Zago chega a Thiago através de seu pai, Aldamir,
+        cuja mãe era <b>Nair Zago</b>. Esta página segue <em>apenas</em> esse ramo — a ascendência italiana
+        Zago / Ferri / Provenzi — e deixa de lado as linhas Bohn (alemã) e de&nbsp;Sousa / de&nbsp;Lima
+        (portuguesa).</div>
+    </div>
+  </div>
+
+  <div class="stem"></div>
+  <!-- GERAÇÃO 2 -->
+  <div class="gen">Geração 2 · pai (a ponte para o ramo)</div>
+  <div class="pair">
+    <div class="card bohn">
+      <div class="rel">pai</div>
+      <div class="nm">Aldamir Bohn <span class="badge prob">vínculo provável</span></div>
+      <div class="dts"><span class="dot med"></span>n. 18 abr 1970 · Pato Branco, Paraná</div>
+      <div class="story">O filho que dá continuidade à linha Zago. Nasceu em Pato Branco, para onde a
+        família havia se mudado vinda do Rio Grande do Sul. É a ligação entre Thiago e a avó Zago.</div>
+      <div class="basis">
+        <span class="lbl">Vínculo com Thiago</span><br>
+        Certo na família, mas <b>ainda sem documento</b>: conhecido apenas pelo testemunho do próprio Thiago
+        (2026‑06‑21). Sem certidão de nascimento no acervo — sinalizado como <b>NEEDS_DOC</b>.
+      </div>
+      <div class="docs"><b>Documentos:</b> nenhum ainda.</div>
+    </div>
+  </div>
+
+  <div class="stem"></div>
+  <!-- GERAÇÃO 3 -->
+  <div class="gen">Geração 3 · a avó Zago</div>
+  <div class="pair">
+    <div class="card zago">
+      <div class="rel">avó paterna — quem traz o sobrenome</div>
+      <div class="nm">Nair Zago Bohn <span class="badge conf">confirmado</span></div>
+      <div class="alt">de solteira Zago (sobrenome italiano) · "Nair Zago Bohn"</div>
+      <div class="dts"><span class="dot hi"></span>16 dez 1943 (Rio Grande do Sul) – 14 ago 2022 (Pato Branco, PR)</div>
+      <div class="story">A Zago que se casou com a família Bohn. Casou-se com <b>Aldy Bohn</b> por volta de 1967 e
+        teve quatro filhos — Adenir, Aldemar, <b>Aldamir</b> e Aldenei. Viveu seus últimos anos na
+        Rua Luiz Fredo, Cristo Rei, Pato Branco, e faleceu aos 78 anos de insuficiência respiratória com
+        Alzheimer; sepultada no Cemitério Portal do Céu. Sua certidão de óbito é o documento que liga a
+        família atual de volta à linha italiana Zago — traz sua data de nascimento e cita o registro de
+        casamento de 1967.</div>
+      <div class="basis">
+        <span class="lbl">Vínculo com a linha</span><br>
+        <b>Confirmado.</b> Nomeada como mãe de Aldamir (oral) e identificada por sua própria certidão de
+        óbito, que também nomeia <em>seus</em> pais — João Batista Zago e Adele Ferri — estendendo o ramo.
+      </div>
+      <div class="docs"><b>Documentos:</b>
+        <ul>
+          <li>Certidão de óbito de 2022 — <b>documents/bohn/bohn-nair-2022-death.jpeg</b></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="stem"></div>
+  <!-- GERAÇÃO 4 -->
+  <div class="gen">Geração 4 · bisavós (o primeiro casal Zago completo)</div>
+  <div class="pair">
+    <div class="card zago">
+      <div class="rel">pai de Nair</div>
+      <div class="nm">João Batista Zago <span class="badge conf">confirmado</span></div>
+      <div class="alt">Giovanni Battista Zago · "João Batista Yago" (leitura errada)</div>
+      <div class="dts"><span class="dot hi"></span>n. 13 dez 1916 · Cachoeira do&nbsp;Sul, RS</div>
+      <div class="story">Nascido na região de Cachoeira do Sul, RS, que se sobrepõe à <b>Quarta Colônia
+        Italiana</b> — a colônia vêneta fundada em 1877 em torno de Faxinal do Soturno (emancipada de
+        Cachoeira do Sul apenas em 1958). Casou-se com Adele Ferri em 5 fev 1938, em Severiano de Almeida.
+        <br><br><em>Atenção a homônimos:</em> a história do município nomeia um pioneiro-fundador
+        <b>João Batista Zago</b> que trouxe da Itália a devoção a São Roque nas décadas de 1870–80. Esse
+        pioneiro <b>não</b> é este homem (n. 1916) — muito provavelmente um antepassado homônimo (costume
+        vêneto de dar nomes), possivelmente seu avô. Não confundir.</div>
+      <div class="basis">
+        <span class="lbl">Vínculo com a linha</span><br>
+        <b>Confirmado.</b> Nomeado como pai de Nair; sua própria Cédula de Identidade (RG) de 1976 traz a
+        data de nascimento e os pais (Marco e Madalena Zago), e o registro de casamento de 1938 documenta
+        a união com Adele.
+      </div>
+      <div class="docs"><b>Documentos:</b>
+        <ul>
+          <li>RG / Cédula de Identidade de 1976, frente e verso — <b>documents/zago/zago-joao-batista-1976-document(-reverse).jpeg</b></li>
+          <li>Registro de casamento de 1938, pp.190–191 — <b>documents/zago/zago-joaobatista-adele-marriage-p190/191.jpg</b></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card ferri">
+      <div class="rel">mãe de Nair</div>
+      <div class="nm">Adele Ferri Zago <span class="badge conf">confirmado</span></div>
+      <div class="alt">registro grafa "Adelle Ferri" · FamilySearch GL71-QD3</div>
+      <div class="dts"><span class="dot med"></span>~1913 (Guaporé, RS) – 14 fev 1991</div>
+      <div class="story">Uma das <b>quinze</b> filhas Ferri. Nasceu por volta de 1913 na antiga colônia de
+        Guaporé; a família depois migrou para o norte, para Nova Itália (rebatizada Severiano de Almeida),
+        onde se casou com João Batista Zago em 1938. Faleceu em 1991 de câncer intestinal.
+        <br><br>Um enigma de local de nascimento — "Guaporé" na certidão de óbito vs "Severiano de Almeida"
+        no casamento — revelou-se <b>não</b> ser contradição: Severiano de Almeida só foi colonizada após
+        1917 por colonos "vindos de Guaporé", então ela <em>nasceu</em> em Guaporé e <em>casou</em> na nova
+        colônia ao norte.</div>
+      <div class="basis">
+        <span class="lbl">Vínculo com a linha</span><br>
+        <b>Confirmado.</b> Nomeada como mãe de Nair e como esposa de João Batista no casamento de 1938; sua
+        certidão de óbito de 1991 e um perfil no FamilySearch corroboram. Seus pais (Amadeo Ferri e Josephina
+        Provenzi) estão confirmados porque Adele é nomeada entre os 15 filhos em <em>ambas</em> as certidões
+        de óbito deles.
+      </div>
+      <div class="docs"><b>Documentos:</b>
+        <ul>
+          <li>Certidão de óbito de 1991 — <b>documents/zago/zago-adele-1991-death.jpg</b></li>
+          <li>Registro de casamento de 1938 (pp.190–191, compartilhado com João Batista)</li>
+          <li>FamilySearch GL71-QD3 — <b>documents/zago/zago-adele-familysearch.png</b></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="stem"></div>
+  <!-- GERAÇÃO 5 -->
+  <div class="gen">Geração 5 · trisavós (2º grau)</div>
+  <div class="pair">
+    <div class="card zago missing">
+      <div class="rel">pai de João Batista · a questão do imigrante Zago</div>
+      <div class="nm">Marco Zago <span class="badge conf">vínculo confirmado</span></div>
+      <div class="alt">"Marco Yago" (leitura errada da cursiva)</div>
+      <div class="dts"><span class="dot lo"></span>data e local de nascimento desconhecidos — Itália (Vêneto) ou RS?</div>
+      <div class="story">O ponto-chave do <b>"muro da imigração"</b> para o sobrenome Zago. Seu filho João Batista
+        nasceu no RS em 1916, então Marco era ou o próprio imigrante nascido no Vêneto ou um filho de imigrantes
+        nascido na colônia. Zago é sobrenome vêneto (Treviso) — 70% concentrado no Vêneto, com o Brasil
+        abrigando 38% da diáspora mundial — e o sobrenome consta no índice da Quarta Colônia do CPG de
+        Nova&nbsp;Palma. Uma hipótese <em>não verificada</em> o faria filho do pioneiro João Batista Zago de
+        Faxinal do Soturno; isso precisa ser provado antes de ser registrado.</div>
+      <div class="basis">
+        <span class="lbl">Vínculo com a linha</span><br>
+        <b>Confirmado como pai de João Batista</b> — nomeado na filiação do RG de 1976 do filho e no registro
+        de casamento de 1938. Seus próprios dados de nascimento/casamento, porém, são <b>desconhecidos</b>.
+      </div>
+      <div class="docs"><b>Documentos:</b> nomeado no RG de 1976 e no casamento de 1938 de João Batista. Nenhum próprio.</div>
+    </div>
+    <div class="card zago missing">
+      <div class="rel">mãe de João Batista</div>
+      <div class="nm">Madalena Faccin Zago <span class="badge conf">vínculo confirmado</span></div>
+      <div class="alt">de solteira Faccin (grafia: Faccin / Faccini / Facciny) · "Maddalena"</div>
+      <div class="dts"><span class="dot lo"></span>data e local de nascimento desconhecidos — Itália (Vêneto)?</div>
+      <div class="story">Seu sobrenome de solteira, lido no registro de casamento de 1938 do filho, abre uma
+        <b>segunda linha vêneta</b>: Faccin é ~80% concentrado no Vêneto e também consta no índice de
+        sobrenomes da Quarta Colônia do CPG de Nova Palma. Ainda é preciso um escaneamento mais nítido para
+        definir a grafia.</div>
+      <div class="basis">
+        <span class="lbl">Vínculo com a linha</span><br>
+        <b>Confirmada como mãe de João Batista</b> — nomeada no RG de 1976 e (com o nome de solteira) no
+        registro de casamento de 1938. Dados de nascimento desconhecidos; grafia sinalizada <b>NEEDS_REVIEW</b>.
+      </div>
+      <div class="docs"><b>Documentos:</b> nomeada no RG de 1976 e no registro de casamento de 1938 de João Batista.</div>
+    </div>
+  </div>
+  <div class="pair" style="margin-top:16px">
+    <div class="card ferri">
+      <div class="rel">pai de Adele · o imigrante Ferri</div>
+      <div class="nm">Amadeo Ferri <span class="badge conf">confirmado</span></div>
+      <div class="alt">Amadio / Amedeo Ferri · FamilySearch L1RR-849</div>
+      <div class="dts"><span class="dot hi"></span>21 maio 1870 (Morengo, Bérgamo, Lombardia 🇮🇹) – 11 dez 1955 (Severiano de Almeida, RS)</div>
+      <div class="story">O imigrante Ferri, e o antepassado mais bem documentado de todo o ramo. Nasceu em
+        <b>Morengo</b>, província de Bérgamo, Lombardia; emigrou para o Rio Grande do Sul; casou-se com
+        Josephina Provenzi em 14 jan 1890, em Bento Gonçalves, e depois a família se mudou para o norte, para
+        Severiano de Almeida. Faleceu viúvo aos 87 anos de insuficiência cardíaca, sepultado no Cemitério São
+        Caetano. <b>Quinze filhos</b>, entre eles Adele. Sua certidão de nascimento italiana primária corrigiu
+        o registro do FamilySearch, que erradamente situava seu nascimento em Caravaggio, em 1869.</div>
+      <div class="basis">
+        <span class="lbl">Vínculo com a linha</span><br>
+        <b>Confirmado.</b> Adele é nomeada explicitamente entre os 15 filhos nas certidões de óbito de Amadeo
+        e de Josephina; sua certidão de nascimento italiana de 1870 é um registro primário que nomeia seus
+        próprios pais.
+      </div>
+      <div class="docs"><b>Documentos:</b>
+        <ul>
+          <li>Certidão de nascimento de 1870, Comune di Morengo (atto n.15) — <b>documents/zago/ferri-amadeo-1870-birth.jpg</b></li>
+          <li>Registro de casamento de 1890, Bento Gonçalves — <b>documents/zago/ferri-amadeo-1890-marriage.jpg</b></li>
+          <li>Certidão de óbito de 1955 — <b>documents/zago/ferri-amadeo-1955-death.jpg</b></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card ferri">
+      <div class="rel">mãe de Adele · a imigrante Provenzi</div>
+      <div class="nm">Josephina Provenzi <span class="badge conf">confirmado</span></div>
+      <div class="alt">Giuseppina Provenzi · FamilySearch GL7G-VBR</div>
+      <div class="dts"><span class="dot hi"></span>~1871 (Brignano Gera d'Adda, Bérgamo 🇮🇹) – 25 jan 1952 (Severiano de Almeida, RS)</div>
+      <div class="story">Imigrante italiana de <b>Brignano Gera d'Adda</b>, a apenas ~15&nbsp;km da Morengo de
+        Amadeo — as famílias Ferri e Provenzi vieram da mesma micro-região lombarda (Bassa Bergamasca),
+        <em>não</em> do Vêneto. Casou-se com Amadeo aos 18 anos em 1890 e faleceu aos 81 de um infarto. Seus
+        registros derrubaram um erro do FamilySearch que a dava como nascida no RS em 1873 — impossível, já
+        que a imigração italiana ao RS só começou em 1875; os registros primários situam seu nascimento na
+        Itália.</div>
+      <div class="basis">
+        <span class="lbl">Vínculo com a linha</span><br>
+        <b>Confirmado.</b> Nomeada como mãe de Adele; seu casamento de 1890 e seu óbito de 1952 confirmam
+        tanto sua origem italiana quanto seus próprios pais.
+      </div>
+      <div class="docs"><b>Documentos:</b>
+        <ul>
+          <li>Registro de casamento de 1890 (consta a noiva nascida em Brignano, Bérgamo) — <b>documents/zago/ferri-amadeo-1890-marriage.jpg</b></li>
+          <li>Certidão de óbito de 1952 ("natural da Itália") — <b>documents/zago/provenzi-josephina-1952-death.jpg</b></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="stem"></div>
+  <!-- GERAÇÃO 6 -->
+  <div class="gen">Geração 6 · tetravós (3º grau, todos na Lombardia, Itália)</div>
+  <div class="pair">
+    <div class="card ferri">
+      <div class="rel">pai de Amadeo</div>
+      <div class="nm">Cristoforo Ferri <span class="badge conf">vínculo confirmado</span></div>
+      <div class="dts"><span class="dot med"></span>~1835 · Morengo (Bérgamo) 🇮🇹 · FamilySearch GXQM-5BB</div>
+      <div class="story">Casou-se com Elisabetta Ferrari e muito provavelmente nunca deixou a Lombardia. É
+        nomeado diretamente na certidão de nascimento de 1870 do filho Amadeo, em Morengo ("paternità: Ferri
+        Cristoforo"), o que o confirma — mas seus <em>próprios</em> registros de nascimento e óbito ainda não
+        foram localizados.</div>
+      <div class="basis">
+        <span class="lbl">Vínculo com a linha</span><br>
+        <b>Confirmado como pai de Amadeo</b> pela certidão de nascimento primária de 1870. Seus próprios dados
+        de vida são só do FamilySearch e <b>não verificados</b>.
+      </div>
+      <div class="docs"><b>Documentos:</b> nomeado na certidão de nascimento de 1870 de Amadeo.</div>
+    </div>
+    <div class="card ferri">
+      <div class="rel">mãe de Amadeo</div>
+      <div class="nm">Elisabetta Ferrari <span class="badge conf">vínculo confirmado</span></div>
+      <div class="dts"><span class="dot med"></span>~1837 · Morengo (Bérgamo) 🇮🇹 · FamilySearch GXQM-CN3</div>
+      <div class="story">Seu sobrenome de solteira — <b>Ferrari</b> — antes desconhecido, está agora fixado pela
+        certidão de nascimento de 1870 de Amadeo ("maternità: Ferrari Elisabetta"). Um registro de óbito
+        posterior, de 1955, que a chamou de "Francisca Elisabeta Ferri" é tratado como confusão do declarante;
+        prevalece a certidão de nascimento.</div>
+      <div class="basis">
+        <span class="lbl">Vínculo com a linha</span><br>
+        <b>Confirmada como mãe de Amadeo</b> pela certidão de nascimento de 1870. Dados de vida próprios só do
+        FamilySearch.
+      </div>
+      <div class="docs"><b>Documentos:</b> nomeada na certidão de nascimento de 1870 de Amadeo.</div>
+    </div>
+  </div>
+  <div class="pair" style="margin-top:16px">
+    <div class="card ferri">
+      <div class="rel">pai de Josephina</div>
+      <div class="nm">Giovanni Battista Provenzi <span class="badge conf">vínculo confirmado</span></div>
+      <div class="dts"><span class="dot med"></span>~1827 – 1896 · Brignano Gera d'Adda (Bérgamo) 🇮🇹 · FamilySearch GV7W-PGK</div>
+      <div class="story">O patriarca Provenzi. Como sua filha Josephina nasceu em Brignano por volta de 1871,
+        a família ainda estava na Itália pelo menos até então e emigrou para o RS depois — o que finalmente
+        derruba a antiga alegação de "filha nascida em 1873 no RS". Suas próprias datas (n. ~1827, f. 1896)
+        são estimativas do FamilySearch, ainda não documentadas.</div>
+      <div class="basis">
+        <span class="lbl">Vínculo com a linha</span><br>
+        <b>Confirmado como pai de Josephina</b> pelo registro de casamento dela de 1890 e pela certidão de
+        óbito de 1952. Dados de vida próprios não verificados.
+      </div>
+      <div class="docs"><b>Documentos:</b> nomeado no casamento de 1890 e no óbito de 1952 de Josephina.</div>
+    </div>
+    <div class="card ferri">
+      <div class="rel">mãe de Josephina</div>
+      <div class="nm">Francesca Lonardi <span class="badge conf">vínculo confirmado</span></div>
+      <div class="alt">de solteira Lonardi (poss. Leonardi) · FamilySearch tinha "Bernardi" — agora tratado como erro</div>
+      <div class="dts"><span class="dot med"></span>Brignano Gera d'Adda (Bérgamo) 🇮🇹</div>
+      <div class="story">Seu sobrenome de solteira aparece como <b>Lonardi</b> na certidão de óbito de 1952 de sua
+        filha Josephina (o antigo "Bernardi" do FamilySearch é reclassificado como variante/erro). O casamento
+        de 1890 a nomeia apenas como "D. Francesca". Ainda não foram encontrados registros próprios dela.</div>
+      <div class="basis">
+        <span class="lbl">Vínculo com a linha</span><br>
+        <b>Confirmada como mãe de Josephina</b> pela certidão de óbito de 1952. Grafia (Lonardi vs Leonardi)
+        ainda a definir; dados de vida próprios não verificados.
+      </div>
+      <div class="docs"><b>Documentos:</b> nomeada na certidão de óbito de 1952 de Josephina.</div>
+    </div>
+  </div>
+
+  <!-- MURO / PRÓXIMOS PASSOS -->
+  <div class="panel wall">
+    <h3>Onde o ramo está bloqueado</h3>
+    <p><b>O muro do sobrenome Zago — Marco Zago (geração 5).</b> A linha masculina Zago estrita se esgota em
+      Marco: sabemos que ele existiu e foi pai de João Batista, mas não onde ou quando nasceu. Definir se ele
+      foi o imigrante vêneto ou um filho nascido na colônia é o destrave mais valioso. Melhor recurso: uma
+      consulta direta ao <b>Centro de Pesquisas Genealógicas (CPG) de Nova Palma</b> sobre os comuni de origem
+      Zago e Faccin e os navios de chegada.</p>
+    <p><b>A linha Ferri / Provenzi</b> é a história oposta — confirmada por documentos até a Lombardia. Os
+      próximos passos são os registros paroquiais italianos (batismos de Morengo e Brignano) e as listas de
+      passageiros do RS.</p>
+  </div>
+
+  <div class="panel">
+    <h3>Como ler os rótulos de confirmação</h3>
+    <p><span class="badge conf">confirmado</span> O <em>vínculo da pessoa com o ramo</em> é sustentado por ao
+      menos um documento primário (uma certidão ou registro que nomeia o parentesco). Seus próprios dados de
+      nascimento/óbito ainda podem ser aproximados — isso é indicado pelo ponto de confiança.</p>
+    <p><span class="badge prob">provável</span> O parentesco é certo na família, mas se apoia só em testemunho
+      oral ou em índice — ainda sem documento. Aqui, apenas <b>Aldamir → Thiago</b> está nesse nível (sem
+      certidão de nascimento no acervo).</p>
+    <p><span class="badge unv">não verificado</span> Reservado a alegações que se apoiam apenas em árvores do
+      FamilySearch. Neste ramo nenhum <em>parentesco</em> é não verificado, mas vários antepassados da geração 6
+      têm seus <em>próprios</em> dados de vida apenas no FamilySearch.</p>
+  </div>
+
+  <footer>Somente o ramo Zago · gerado a partir de research/people e research/web-findings · 22 de junho de 2026<br>
+    Cada vínculo "confirmado" cita um documento primário; os dados do FamilySearch são tratados como indício até
+    que um registro primário os confirme.</footer>
+</div>
+</body>
+</html>
